@@ -1,0 +1,117 @@
+const n=`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: CorelDRAW X5 -->
+<svg
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:cc="http://web.resource.org/cc/"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:svg="http://www.w3.org/2000/svg"
+    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    xmlns:ns1="http://sozi.baierouge.fr"
+    style="fill-rule:evenodd;text-rendering:geometricPrecision;image-rendering:optimizeQuality;clip-rule:evenodd;shape-rendering:geometricPrecision"
+    xml:space="preserve"
+    viewBox="0 0 7.52189 7.52189"
+  >
+ <defs
+    >
+  <style
+        type="text/css"
+      >
+    .str0 {stroke:#2B2A29;stroke-width:0.0419595}
+    .fil0 {fill:#2B2A29}
+  </style
+    >
+ </defs
+  >
+ <g
+      id="Layer_x0020_1"
+    >
+  <path
+        class="fil0 str0"
+        d="m0.02098 3.76c0-2.0689 1.6752-3.7391 3.7409-3.7391s3.7391 1.6745 3.7391 3.7391-1.6711 3.7409-3.7391 3.7409-3.7409-1.672-3.7409-3.7409zm0.43697 0c0 1.8284 1.4754 3.3039 3.3039 3.3039 1.8284 0 3.3021-1.4769 3.3021-3.3039s-1.4752-3.3021-3.3021-3.3021c-1.827 0-3.3039 1.4737-3.3039 3.3021zm2.9469 0.0017833c0 0.19213 0.16377 0.35525 0.35525 0.35525s0.35527-0.16272 0.35527-0.35525-0.16213-0.35527-0.35527-0.35527-0.35525 0.16314-0.35525 0.35527z"
+    />
+ </g
+  >
+<metadata
+    ><rdf:RDF
+      ><cc:Work
+        ><dc:format
+          >image/svg+xml</dc:format
+        ><dc:type
+            rdf:resource="http://purl.org/dc/dcmitype/StillImage"
+        /><cc:license
+            rdf:resource="http://creativecommons.org/licenses/publicdomain/"
+        /><dc:publisher
+          ><cc:Agent
+              rdf:about="http://openclipart.org/"
+            ><dc:title
+              >Openclipart</dc:title
+            ></cc:Agent
+          ></dc:publisher
+        ><dc:title
+          >Circle with Central Point</dc:title
+        ><dc:date
+          >2011-04-20T06:49:11</dc:date
+        ><dc:description
+          >Archaic symbol of the first differentiation in the periodical manifestations of the eternal Root-Matter, rootless, immaculate, sexless. More info: http://www.philaletheians.co.uk/Study%20notes/Theosophy%20and%20Theosophists/Keys%20to%20the%20Mystery%20Language.pdf</dc:description
+        ><dc:source
+          >https://openclipart.org/detail/133207/circle-with-central-point-by-alkon</dc:source
+        ><dc:creator
+          ><cc:Agent
+            ><dc:title
+              >alkon</dc:title
+            ></cc:Agent
+          ></dc:creator
+        ><dc:subject
+          ><rdf:Bag
+            ><rdf:li
+              >Center</rdf:li
+            ><rdf:li
+              >Circle</rdf:li
+            ><rdf:li
+              >Disc</rdf:li
+            ><rdf:li
+              >Divine</rdf:li
+            ><rdf:li
+              >Emblem</rdf:li
+            ><rdf:li
+              >Esoteric</rdf:li
+            ><rdf:li
+              >Hieroglyph</rdf:li
+            ><rdf:li
+              >Ideograph</rdf:li
+            ><rdf:li
+              >Metaphysical</rdf:li
+            ><rdf:li
+              >Occult</rdf:li
+            ><rdf:li
+              >Pagan</rdf:li
+            ><rdf:li
+              >Point</rdf:li
+            ><rdf:li
+              >Sacred</rdf:li
+            ><rdf:li
+              >Spiritual</rdf:li
+            ><rdf:li
+              >Symbol</rdf:li
+            ><rdf:li
+              >Theosophical</rdf:li
+            ></rdf:Bag
+          ></dc:subject
+        ></cc:Work
+      ><cc:License
+          rdf:about="http://creativecommons.org/licenses/publicdomain/"
+        ><cc:permits
+            rdf:resource="http://creativecommons.org/ns#Reproduction"
+        /><cc:permits
+            rdf:resource="http://creativecommons.org/ns#Distribution"
+        /><cc:permits
+            rdf:resource="http://creativecommons.org/ns#DerivativeWorks"
+        /></cc:License
+      ></rdf:RDF
+    ></metadata
+  ></svg
+>
+`;export{n as default};
