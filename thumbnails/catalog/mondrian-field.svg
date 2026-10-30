@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="100%" height="100%" role="img">
+<defs>
+      <filter id="mb-glow-mf-rim.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f3ece0" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-grid.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f3ece0" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-fill-red.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#d3121a" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-echo-red.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#d3121a" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-fill-blue.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#0b3d91" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-echo-blue.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#0b3d91" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-fill-yellow.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f0c400" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-echo-yellow.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f0c400" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-ivory-planes.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f3ece0" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-conduction-0.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#d3121a" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-conduction-1.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f0c400" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-conduction-2.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#0b3d91" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-conduction-3.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f3ece0" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-heart-echo.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f3ece0" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-heart.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f3ece0" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-heart-primary.content-plate-region" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2000">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#d3121a" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-heart-yellow.content-plate-region" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2000">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f0c400" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-heart-blue.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#0b3d91" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-mf-fragments.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+        <feFlood flood-color="#f0c400" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge>
+          <feMergeNode in="glowOuter"/>
+          <feMergeNode in="glowInner"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter><g id="mb-stamp-0"><path d="M -150.488863 -413.464753 A 440 440 0 0 1 150.488863 -413.464753" fill="none" stroke-width="0.945" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-1"><path d="M 0 0 L 0 -126" fill="none" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-2"><path d="M 0 0 L 0 -100" fill="none" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-3"><path d="M 0 0 L 0 -124" fill="none" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-4"><path d="M 0 0 L 0 -152" fill="none" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-5"><path d="M 0 0 L 0 -70" fill="none" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-6"><path d="M 0 0 L 0 -126" fill="none" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-7"><path d="M 0 0 L 0 -15" fill="none" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-8"><path d="M 0 0 L 0 -9" fill="none" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-9"><path d="M 0 0 L 0 -7" fill="none" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-10"><path d="M 1.7153 -1.7153 L 1.7153 1.7153 L -1.7153 1.7153 L -1.7153 -1.7153 L 1.7153 -1.7153 Z" stroke="none"/><path d="M 1.7153 -1.7153 L 1.7153 1.7153 M 1.7153 1.7153 L -1.7153 1.7153 M -1.7153 1.7153 L -1.7153 -1.7153 M -1.7153 -1.7153 L 1.7153 -1.7153" fill="none" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-11"><path d="M 1.732624 -1.732624 L 1.732624 1.732624 L -1.732624 1.732624 L -1.732624 -1.732624 L 1.732624 -1.732624 Z" stroke="none"/><path d="M 1.732624 -1.732624 L 1.732624 1.732624 M 1.732624 1.732624 L -1.732624 1.732624 M -1.732624 1.732624 L -1.732624 -1.732624 M -1.732624 -1.732624 L 1.732624 -1.732624" fill="none" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-12"><path d="M 2.84667 -2.84667 L 2.84667 2.84667 L -2.84667 2.84667 L -2.84667 -2.84667 L 2.84667 -2.84667 Z" stroke="none"/><path d="M 2.84667 -2.84667 L 2.84667 2.84667 M 2.84667 2.84667 L -2.84667 2.84667 M -2.84667 2.84667 L -2.84667 -2.84667 M -2.84667 -2.84667 L 2.84667 -2.84667" fill="none" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-13"><path d="M 2.557322 -2.557322 L 2.557322 2.557322 L -2.557322 2.557322 L -2.557322 -2.557322 L 2.557322 -2.557322 Z" stroke="none"/><path d="M 2.557322 -2.557322 L 2.557322 2.557322 M 2.557322 2.557322 L -2.557322 2.557322 M -2.557322 2.557322 L -2.557322 -2.557322 M -2.557322 -2.557322 L 2.557322 -2.557322" fill="none" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-14"><path d="M 1.835366 -1.835366 L 1.835366 1.835366 L -1.835366 1.835366 L -1.835366 -1.835366 L 1.835366 -1.835366 Z" stroke="none"/><path d="M 1.835366 -1.835366 L 1.835366 1.835366 M 1.835366 1.835366 L -1.835366 1.835366 M -1.835366 1.835366 L -1.835366 -1.835366 M -1.835366 -1.835366 L 1.835366 -1.835366" fill="none" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mb-stamp-15"><path d="M 1.603294 -1.603294 L 1.603294 1.603294 L -1.603294 1.603294 L -1.603294 -1.603294 L 1.603294 -1.603294 Z" stroke="none"/><path d="M 1.603294 -1.603294 L 1.603294 1.603294 M 1.603294 1.603294 L -1.603294 1.603294 M -1.603294 1.603294 L -1.603294 -1.603294 M -1.603294 -1.603294 L 1.603294 -1.603294" fill="none" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/></g></defs>
+<rect width="100%" height="100%" fill="#050508"/>
+<g id="mb-mf-rim" class="mb-layer" data-layer-id="mf-rim" opacity="0.65"><g id="mb-mf-rim.merge" class="mb-layer" data-layer-id="mf-rim.merge" opacity="1"><g filter="url(#mb-glow-mf-rim.merge)"><g id="mb-mf-rim-0" class="mb-layer" data-layer-id="mf-rim-0" opacity="1"><path d="M 923.666327 544.529125 A 426 426 32.75 0 1 603.058728 913.345979" fill="none" stroke="#f3ece0" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-rim-1" class="mb-layer" data-layer-id="mf-rim-1" opacity="1"><path d="M 440.712259 921.854197 A 426 426 -34.5 0 1 86.654021 603.058728" fill="none" stroke="#f3ece0" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-rim-2" class="mb-layer" data-layer-id="mf-rim-2" opacity="1"><path d="M 80.471897 426.025876 A 426 426 -12 0 1 382.578486 90.502518" fill="none" stroke="#f3ece0" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-rim-3" class="mb-layer" data-layer-id="mf-rim-3" opacity="1"><path d="M 559.287741 78.145803 A 426 426 10.625 0 1 915.081648 404.170851" fill="none" stroke="#f3ece0" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-rim-echo" class="mb-layer" data-layer-id="mf-rim-echo" opacity="0.3"><g id="mb-mf-rim-echo-0" class="mb-layer" data-layer-id="mf-rim-echo-0" opacity="1"><use href="#mb-stamp-0" transform="matrix(-0.615661 0.788011 -0.788011 -0.615661 500 500)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-rim-echo-1" class="mb-layer" data-layer-id="mf-rim-echo-1" opacity="1"><path d="M 335.173099 907.960896 A 440 440 -34.75 0 1 118.948822 720" fill="none" stroke="#f3ece0" stroke-width="0.945" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-rim-echo-2" class="mb-layer" data-layer-id="mf-rim-echo-2" opacity="1"><use href="#mb-stamp-0" transform="matrix(0.707107 -0.707107 0.707107 0.707107 500 500)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-rim-echo-3" class="mb-layer" data-layer-id="mf-rim-echo-3" opacity="1"><path d="M 664.826901 92.039104 A 440 440 10.75 0 1 895.46938 307.116695" fill="none" stroke="#f3ece0" stroke-width="0.945" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="mb-mf-grid" class="mb-layer" data-layer-id="mf-grid" opacity="1"><g id="mb-mf-grid.merge" class="mb-layer" data-layer-id="mf-grid.merge" opacity="1"><g filter="url(#mb-glow-mf-grid.merge)"><g id="mb-mf-grid-0" class="mb-layer" data-layer-id="mf-grid-0" opacity="1"><g id="mb-mf-grid-0-0" class="mb-layer" data-layer-id="mf-grid-0-0" opacity="1"><path d="M 446 446 L 446 324" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-0-1" class="mb-layer" data-layer-id="mf-grid-0-1" opacity="1"><path d="M 446 324 L 586 324" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-0-2" class="mb-layer" data-layer-id="mf-grid-0-2" opacity="1"><use href="#mb-stamp-1" transform="matrix(1 0 0 1 586 324)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-grid-0-3" class="mb-layer" data-layer-id="mf-grid-0-3" opacity="1"><path d="M 586 198 L 702 198" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-0-4" class="mb-layer" data-layer-id="mf-grid-0-4" opacity="1"><path d="M 702 198 L 702 148" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="mb-mf-grid-1" class="mb-layer" data-layer-id="mf-grid-1" opacity="1"><g id="mb-mf-grid-1-0" class="mb-layer" data-layer-id="mf-grid-1-0" opacity="1"><path d="M 554 446 L 678 446" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-1-1" class="mb-layer" data-layer-id="mf-grid-1-1" opacity="1"><use href="#mb-stamp-1" transform="matrix(-1 0 0 -1 678 446)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-grid-1-2" class="mb-layer" data-layer-id="mf-grid-1-2" opacity="1"><path d="M 678 572 L 808 572" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-1-3" class="mb-layer" data-layer-id="mf-grid-1-3" opacity="1"><path d="M 808 572 L 808 724" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="mb-mf-grid-2" class="mb-layer" data-layer-id="mf-grid-2" opacity="1"><g id="mb-mf-grid-2-0" class="mb-layer" data-layer-id="mf-grid-2-0" opacity="1"><path d="M 554 554 L 554 784" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-2-1" class="mb-layer" data-layer-id="mf-grid-2-1" opacity="1"><path d="M 554 784 L 660 784" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-2-2" class="mb-layer" data-layer-id="mf-grid-2-2" opacity="1"><path d="M 660 784 L 660 854" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="mb-mf-grid-3" class="mb-layer" data-layer-id="mf-grid-3" opacity="1"><g id="mb-mf-grid-3-0" class="mb-layer" data-layer-id="mf-grid-3-0" opacity="1"><path d="M 446 554 L 192 554" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-grid-3-1" class="mb-layer" data-layer-id="mf-grid-3-1" opacity="1"><path d="M 192 554 L 192 284" fill="none" stroke="#f3ece0" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></g>
+<g id="mb-mf-counterweights" class="mb-layer" data-layer-id="mf-counterweights" opacity="0.72"><g id="mb-mf-counterweights-0" class="mb-layer" data-layer-id="mf-counterweights-0" opacity="1"><g id="mb-mf-counterweights-0-0" class="mb-layer" data-layer-id="mf-counterweights-0-0" opacity="1"><use href="#mb-stamp-2" transform="matrix(0 1 -1 0 170 372)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-counterweights-0-1" class="mb-layer" data-layer-id="mf-counterweights-0-1" opacity="1"><path d="M 270 372 L 270 180" fill="none" stroke="#f3ece0" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-counterweights-0-2" class="mb-layer" data-layer-id="mf-counterweights-0-2" opacity="1"><use href="#mb-stamp-3" transform="matrix(0 1 -1 0 270 180)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-counterweights-1" class="mb-layer" data-layer-id="mf-counterweights-1" opacity="1"><g id="mb-mf-counterweights-1-0" class="mb-layer" data-layer-id="mf-counterweights-1-0" opacity="1"><use href="#mb-stamp-4" transform="matrix(0 1 -1 0 626 170)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-counterweights-1-1" class="mb-layer" data-layer-id="mf-counterweights-1-1" opacity="1"><path d="M 778 170 L 778 392" fill="none" stroke="#f3ece0" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-counterweights-1-2" class="mb-layer" data-layer-id="mf-counterweights-1-2" opacity="1"><use href="#mb-stamp-5" transform="matrix(0 1 -1 0 778 392)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-counterweights-2" class="mb-layer" data-layer-id="mf-counterweights-2" opacity="1"><g id="mb-mf-counterweights-2-0" class="mb-layer" data-layer-id="mf-counterweights-2-0" opacity="1"><use href="#mb-stamp-2" transform="matrix(0 -1 1 0 830 630)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-counterweights-2-1" class="mb-layer" data-layer-id="mf-counterweights-2-1" opacity="1"><path d="M 730 630 L 730 820" fill="none" stroke="#f3ece0" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-counterweights-2-2" class="mb-layer" data-layer-id="mf-counterweights-2-2" opacity="1"><use href="#mb-stamp-3" transform="matrix(0 -1 1 0 730 820)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-counterweights-3" class="mb-layer" data-layer-id="mf-counterweights-3" opacity="1"><g id="mb-mf-counterweights-3-0" class="mb-layer" data-layer-id="mf-counterweights-3-0" opacity="1"><use href="#mb-stamp-4" transform="matrix(0 -1 1 0 374 830)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-counterweights-3-1" class="mb-layer" data-layer-id="mf-counterweights-3-1" opacity="1"><path d="M 222 830 L 222 610" fill="none" stroke="#f3ece0" stroke-width="4.05" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-counterweights-3-2" class="mb-layer" data-layer-id="mf-counterweights-3-2" opacity="1"><use href="#mb-stamp-5" transform="matrix(0 -1 1 0 222 610)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g></g>
+<g id="mb-mf-fill-red" class="mb-layer" data-layer-id="mf-fill-red" opacity="1"><path d="M 760.003859 219.999212 L 760.003859 378.000788 L 603.996141 378.000788 L 603.996141 219.999212 L 760.003859 219.999212 Z" fill="#d3121a" fill-opacity="0.92" stroke="none" filter="url(#mb-glow-mf-fill-red.content)"/><path d="M 760.003859 219.999212 L 760.003859 378.000788 M 760.003859 378.000788 L 603.996141 378.000788 M 603.996141 378.000788 L 603.996141 219.999212 M 603.996141 219.999212 L 760.003859 219.999212" fill="none" stroke="#d3121a" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-glow-mf-fill-red.content)"/></g>
+<g id="mb-mf-echo-red" class="mb-layer" data-layer-id="mf-echo-red" opacity="1"><g id="mb-mf-echo-red.merge" class="mb-layer" data-layer-id="mf-echo-red.merge" opacity="1"><g filter="url(#mb-glow-mf-echo-red.merge)"><g id="mb-mf-echo-red-0" class="mb-layer" data-layer-id="mf-echo-red-0" opacity="1"><path d="M 595 364 L 595 211" fill="none" stroke="#d3121a" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-echo-red-1" class="mb-layer" data-layer-id="mf-echo-red-1" opacity="1"><path d="M 595 211 L 746 211" fill="none" stroke="#d3121a" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-fill-blue" class="mb-layer" data-layer-id="mf-fill-blue" opacity="1"><path d="M 386.00017 632.002257 L 386.00017 735.997743 L 241.99983 735.997743 L 241.99983 632.002257 L 386.00017 632.002257 Z" fill="#0b3d91" fill-opacity="0.92" stroke="none" filter="url(#mb-glow-mf-fill-blue.content)"/><path d="M 386.00017 632.002257 L 386.00017 735.997743 M 386.00017 735.997743 L 241.99983 735.997743 M 241.99983 735.997743 L 241.99983 632.002257 M 241.99983 632.002257 L 386.00017 632.002257" fill="none" stroke="#0b3d91" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-glow-mf-fill-blue.content)"/></g>
+<g id="mb-mf-echo-blue" class="mb-layer" data-layer-id="mf-echo-blue" opacity="1"><g id="mb-mf-echo-blue.merge" class="mb-layer" data-layer-id="mf-echo-blue.merge" opacity="1"><g filter="url(#mb-glow-mf-echo-blue.merge)"><g id="mb-mf-echo-blue-0" class="mb-layer" data-layer-id="mf-echo-blue-0" opacity="1"><path d="M 233 722 L 233 623" fill="none" stroke="#0b3d91" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-echo-blue-1" class="mb-layer" data-layer-id="mf-echo-blue-1" opacity="1"><path d="M 233 623 L 372 623" fill="none" stroke="#0b3d91" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-fill-yellow" class="mb-layer" data-layer-id="mf-fill-yellow" opacity="1"><path d="M 368.000293 216.001625 L 368.000293 307.998375 L 291.999707 307.998375 L 291.999707 216.001625 L 368.000293 216.001625 Z" fill="#f0c400" fill-opacity="0.92" stroke="none" filter="url(#mb-glow-mf-fill-yellow.content)"/><path d="M 368.000293 216.001625 L 368.000293 307.998375 M 368.000293 307.998375 L 291.999707 307.998375 M 291.999707 307.998375 L 291.999707 216.001625 M 291.999707 216.001625 L 368.000293 216.001625" fill="none" stroke="#f0c400" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-glow-mf-fill-yellow.content)"/></g>
+<g id="mb-mf-echo-yellow" class="mb-layer" data-layer-id="mf-echo-yellow" opacity="1"><g id="mb-mf-echo-yellow.merge" class="mb-layer" data-layer-id="mf-echo-yellow.merge" opacity="1"><g filter="url(#mb-glow-mf-echo-yellow.merge)"><g id="mb-mf-echo-yellow-0" class="mb-layer" data-layer-id="mf-echo-yellow-0" opacity="1"><path d="M 283 294 L 283 207" fill="none" stroke="#f0c400" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-echo-yellow-1" class="mb-layer" data-layer-id="mf-echo-yellow-1" opacity="1"><path d="M 283 207 L 354 207" fill="none" stroke="#f0c400" stroke-width="2.025" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-ivory-planes" class="mb-layer" data-layer-id="mf-ivory-planes" opacity="1"><g id="mb-mf-ivory-planes.merge" class="mb-layer" data-layer-id="mf-ivory-planes.merge" opacity="1"><g filter="url(#mb-glow-mf-ivory-planes.merge)"><g id="mb-mf-ivory-planes-0" class="mb-layer" data-layer-id="mf-ivory-planes-0" opacity="1"><path d="M 797.001217 648.000757 L 797.001217 759.999243 L 751.998783 759.999243 L 751.998783 648.000757 L 797.001217 648.000757 Z" fill="#f3ece0" fill-opacity="0.83" stroke="none"/><path d="M 797.001217 648.000757 L 797.001217 759.999243 M 797.001217 759.999243 L 751.998783 759.999243 M 751.998783 759.999243 L 751.998783 648.000757 M 751.998783 648.000757 L 797.001217 648.000757" fill="none" stroke="#f3ece0" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-ivory-planes-1" class="mb-layer" data-layer-id="mf-ivory-planes-1" opacity="1"><path d="M 413.998946 358.000181 L 413.998946 405.999819 L 368.001054 405.999819 L 368.001054 358.000181 L 413.998946 358.000181 Z" fill="#f3ece0" fill-opacity="0.83" stroke="none"/><path d="M 413.998946 358.000181 L 413.998946 405.999819 M 413.998946 405.999819 L 368.001054 405.999819 M 368.001054 405.999819 L 368.001054 358.000181 M 368.001054 358.000181 L 413.998946 358.000181" fill="none" stroke="#f3ece0" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-ivory-planes-2" class="mb-layer" data-layer-id="mf-ivory-planes-2" opacity="1"><path d="M 696.000448 752.000246 L 696.000448 777.999754 L 603.999552 777.999754 L 603.999552 752.000246 L 696.000448 752.000246 Z" fill="#f3ece0" fill-opacity="0.83" stroke="none"/><path d="M 696.000448 752.000246 L 696.000448 777.999754 M 696.000448 777.999754 L 603.999552 777.999754 M 603.999552 777.999754 L 603.999552 752.000246 M 603.999552 752.000246 L 696.000448 752.000246" fill="none" stroke="#f3ece0" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-conduction-0" class="mb-layer" data-layer-id="mf-conduction-0" opacity="1"><g id="mb-mf-conduction-0.merge" class="mb-layer" data-layer-id="mf-conduction-0.merge" opacity="1"><g filter="url(#mb-glow-mf-conduction-0.merge)"><g id="mb-mf-conduction-0-0" class="mb-layer" data-layer-id="mf-conduction-0-0" opacity="1"><path d="M 446 446 L 446 324" fill="none" stroke="#d3121a" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-0-1" class="mb-layer" data-layer-id="mf-conduction-0-1" opacity="1"><path d="M 446 324 L 586 324" fill="none" stroke="#d3121a" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-0-2" class="mb-layer" data-layer-id="mf-conduction-0-2" opacity="1"><use href="#mb-stamp-6" transform="matrix(1 0 0 1 586 324)" stroke="#d3121a" fill="#d3121a" fill-opacity="0.2"/></g><g id="mb-mf-conduction-0-3" class="mb-layer" data-layer-id="mf-conduction-0-3" opacity="1"><path d="M 586 198 L 702 198" fill="none" stroke="#d3121a" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-0-4" class="mb-layer" data-layer-id="mf-conduction-0-4" opacity="1"><path d="M 702 198 L 702 148" fill="none" stroke="#d3121a" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-conduction-1" class="mb-layer" data-layer-id="mf-conduction-1" opacity="1"><g id="mb-mf-conduction-1.merge" class="mb-layer" data-layer-id="mf-conduction-1.merge" opacity="1"><g filter="url(#mb-glow-mf-conduction-1.merge)"><g id="mb-mf-conduction-1-0" class="mb-layer" data-layer-id="mf-conduction-1-0" opacity="1"><path d="M 554 446 L 678 446" fill="none" stroke="#f0c400" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-1-1" class="mb-layer" data-layer-id="mf-conduction-1-1" opacity="1"><use href="#mb-stamp-6" transform="matrix(-1 0 0 -1 678 446)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.2"/></g><g id="mb-mf-conduction-1-2" class="mb-layer" data-layer-id="mf-conduction-1-2" opacity="1"><path d="M 678 572 L 808 572" fill="none" stroke="#f0c400" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-1-3" class="mb-layer" data-layer-id="mf-conduction-1-3" opacity="1"><path d="M 808 572 L 808 724" fill="none" stroke="#f0c400" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-conduction-2" class="mb-layer" data-layer-id="mf-conduction-2" opacity="1"><g id="mb-mf-conduction-2.merge" class="mb-layer" data-layer-id="mf-conduction-2.merge" opacity="1"><g filter="url(#mb-glow-mf-conduction-2.merge)"><g id="mb-mf-conduction-2-0" class="mb-layer" data-layer-id="mf-conduction-2-0" opacity="1"><path d="M 554 554 L 554 784" fill="none" stroke="#0b3d91" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-2-1" class="mb-layer" data-layer-id="mf-conduction-2-1" opacity="1"><path d="M 554 784 L 660 784" fill="none" stroke="#0b3d91" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-2-2" class="mb-layer" data-layer-id="mf-conduction-2-2" opacity="1"><path d="M 660 784 L 660 854" fill="none" stroke="#0b3d91" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-conduction-3" class="mb-layer" data-layer-id="mf-conduction-3" opacity="1"><g id="mb-mf-conduction-3.merge" class="mb-layer" data-layer-id="mf-conduction-3.merge" opacity="1"><g filter="url(#mb-glow-mf-conduction-3.merge)"><g id="mb-mf-conduction-3-0" class="mb-layer" data-layer-id="mf-conduction-3-0" opacity="1"><path d="M 446 554 L 192 554" fill="none" stroke="#f3ece0" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-conduction-3-1" class="mb-layer" data-layer-id="mf-conduction-3-1" opacity="1"><path d="M 192 554 L 192 284" fill="none" stroke="#f3ece0" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="mb-mf-heart-echo" class="mb-layer" data-layer-id="mf-heart-echo" opacity="0.48"><path d="M 572.000017 427.999983 L 572.000017 572.000017 M 572.000017 572.000017 L 427.999983 572.000017 M 427.999983 572.000017 L 427.999983 427.999983 M 427.999983 427.999983 L 572.000017 427.999983" fill="none" stroke="#f3ece0" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-glow-mf-heart-echo.content)"/></g>
+<g id="mb-mf-heart" class="mb-layer" data-layer-id="mf-heart" opacity="1"><path d="M 553.999977 446.000023 L 553.999977 553.999977 M 553.999977 553.999977 L 446.000023 553.999977 M 446.000023 553.999977 L 446.000023 446.000023 M 446.000023 446.000023 L 553.999977 446.000023" fill="none" stroke="#f3ece0" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-glow-mf-heart.content)"/></g>
+<g id="mb-mf-heart-primary" class="mb-layer" data-layer-id="mf-heart-primary" opacity="1"><use href="#mb-stamp-7" transform="matrix(-1 0 0 -1 462 461)" stroke="#d3121a" fill="#d3121a" fill-opacity="0.2" filter="url(#mb-glow-mf-heart-primary.content-plate-region)"/></g>
+<g id="mb-mf-heart-yellow" class="mb-layer" data-layer-id="mf-heart-yellow" opacity="1"><use href="#mb-stamp-7" transform="matrix(0 1 -1 0 524 462)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.2" filter="url(#mb-glow-mf-heart-yellow.content-plate-region)"/></g>
+<g id="mb-mf-heart-blue" class="mb-layer" data-layer-id="mf-heart-blue" opacity="1"><g id="mb-mf-heart-blue.merge" class="mb-layer" data-layer-id="mf-heart-blue.merge" opacity="1"><g filter="url(#mb-glow-mf-heart-blue.merge)"><g id="mb-mf-heart-blue-0" class="mb-layer" data-layer-id="mf-heart-blue-0" opacity="1"><use href="#mb-stamp-7" transform="matrix(-1 0 0 -1 539 524)" stroke="#0b3d91" fill="#0b3d91" fill-opacity="0.2"/></g><g id="mb-mf-heart-blue-1" class="mb-layer" data-layer-id="mf-heart-blue-1" opacity="1"><use href="#mb-stamp-7" transform="matrix(0 -1 1 0 539 539)" stroke="#0b3d91" fill="#0b3d91" fill-opacity="0.2"/></g></g></g></g>
+<g id="mb-mf-notation" class="mb-layer" data-layer-id="mf-notation" opacity="0.65"><g id="mb-mf-notation-squares" class="mb-layer" data-layer-id="mf-notation-squares" opacity="1"><g id="mb-mf-notation-sq0" class="mb-layer" data-layer-id="mf-notation-sq0" opacity="1"><path d="M 903.357054 536.320046 L 903.357054 540.634954 M 903.357054 540.634954 L 899.042146 540.634954 M 899.042146 540.634954 L 899.042146 536.320046 M 899.042146 536.320046 L 903.357054 536.320046" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-notation-sq1" class="mb-layer" data-layer-id="mf-notation-sq1" opacity="1"><path d="M 750.063576 820.278124 L 750.063576 824.490076 M 750.063576 824.490076 L 745.851624 824.490076 M 745.851624 824.490076 L 745.851624 820.278124 M 745.851624 820.278124 L 750.063576 820.278124" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-notation-sq2" class="mb-layer" data-layer-id="mf-notation-sq2" opacity="1"><path d="M 435.795762 901.503138 L 435.795762 906.778862 M 435.795762 906.778862 L 430.520038 906.778862 M 430.520038 906.778862 L 430.520038 901.503138 M 430.520038 901.503138 L 435.795762 901.503138" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-notation-sq3" class="mb-layer" data-layer-id="mf-notation-sq3" opacity="1"><path d="M 169.811678 718.685722 L 169.811678 725.413278 M 169.811678 725.413278 L 163.084122 725.413278 M 163.084122 725.413278 L 163.084122 718.685722 M 163.084122 718.685722 L 169.811678 718.685722" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-notation-sq4" class="mb-layer" data-layer-id="mf-notation-sq4" opacity="1"><path d="M 113.510171 404.897329 L 113.510171 410.897271 M 113.510171 410.897271 L 107.510229 410.897271 M 107.510229 410.897271 L 107.510229 404.897329 M 107.510229 404.897329 L 113.510171 404.897329" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-notation-sq5" class="mb-layer" data-layer-id="mf-notation-sq5" opacity="1"><path d="M 300.056826 142.342874 L 300.056826 147.923926 M 300.056826 147.923926 L 294.475774 147.923926 M 294.475774 147.923926 L 294.475774 142.342874 M 294.475774 142.342874 L 300.056826 142.342874" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-notation-sq6" class="mb-layer" data-layer-id="mf-notation-sq6" opacity="1"><path d="M 623.430529 106.990471 L 623.430529 111.752129 M 623.430529 111.752129 L 618.668871 111.752129 M 618.668871 111.752129 L 618.668871 106.990471 M 618.668871 106.990471 L 623.430529 106.990471" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mb-mf-notation-sq7" class="mb-layer" data-layer-id="mf-notation-sq7" opacity="1"><path d="M 871.828771 319.132229 L 871.828771 322.658571 M 871.828771 322.658571 L 868.302429 322.658571 M 868.302429 322.658571 L 868.302429 319.132229 M 868.302429 319.132229 L 871.828771 319.132229" fill="none" stroke="#f3ece0" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="mb-mf-notation-corners" class="mb-layer" data-layer-id="mf-notation-corners" opacity="1"><g id="mb-mf-notation-corner1" class="mb-layer" data-layer-id="mf-notation-corner1" opacity="1"><g id="mb-mf-notation-corner1-0" class="mb-layer" data-layer-id="mf-notation-corner1-0" opacity="1"><use href="#mb-stamp-8" transform="matrix(0 1 -1 0 873.4572 644.3331)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-corner1-1" class="mb-layer" data-layer-id="mf-notation-corner1-1" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 882.4572 644.3331)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-notation-corner5" class="mb-layer" data-layer-id="mf-notation-corner5" opacity="1"><g id="mb-mf-notation-corner5-0" class="mb-layer" data-layer-id="mf-notation-corner5-0" opacity="1"><use href="#mb-stamp-8" transform="matrix(0 1 -1 0 544.4041 904.7417)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-corner5-1" class="mb-layer" data-layer-id="mf-notation-corner5-1" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 553.4041 904.7417)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-notation-corner7" class="mb-layer" data-layer-id="mf-notation-corner7" opacity="1"><g id="mb-mf-notation-corner7-0" class="mb-layer" data-layer-id="mf-notation-corner7-0" opacity="1"><use href="#mb-stamp-8" transform="matrix(0 1 -1 0 329.2276 865.4982)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-corner7-1" class="mb-layer" data-layer-id="mf-notation-corner7-1" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 338.2276 865.4982)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-notation-corner11" class="mb-layer" data-layer-id="mf-notation-corner11" opacity="1"><g id="mb-mf-notation-corner11-0" class="mb-layer" data-layer-id="mf-notation-corner11-0" opacity="1"><use href="#mb-stamp-8" transform="matrix(0 1 -1 0 99.5795 516.4173)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-corner11-1" class="mb-layer" data-layer-id="mf-notation-corner11-1" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 108.5795 516.4173)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-notation-corner13" class="mb-layer" data-layer-id="mf-notation-corner13" opacity="1"><g id="mb-mf-notation-corner13-0" class="mb-layer" data-layer-id="mf-notation-corner13-0" opacity="1"><use href="#mb-stamp-8" transform="matrix(0 1 -1 0 148.6874 305.6126)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-corner13-1" class="mb-layer" data-layer-id="mf-notation-corner13-1" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 157.6874 305.6126)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-notation-corner17" class="mb-layer" data-layer-id="mf-notation-corner17" opacity="1"><g id="mb-mf-notation-corner17-0" class="mb-layer" data-layer-id="mf-notation-corner17-0" opacity="1"><use href="#mb-stamp-8" transform="matrix(0 1 -1 0 511.2297 89.032)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-corner17-1" class="mb-layer" data-layer-id="mf-notation-corner17-1" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 520.2297 89.032)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g><g id="mb-mf-notation-corner19" class="mb-layer" data-layer-id="mf-notation-corner19" opacity="1"><g id="mb-mf-notation-corner19-0" class="mb-layer" data-layer-id="mf-notation-corner19-0" opacity="1"><use href="#mb-stamp-8" transform="matrix(0 1 -1 0 723.2381 154.5242)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-corner19-1" class="mb-layer" data-layer-id="mf-notation-corner19-1" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 732.2381 154.5242)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g></g><g id="mb-mf-notation-ticks" class="mb-layer" data-layer-id="mf-notation-ticks" opacity="1"><g id="mb-mf-notation-tick2" class="mb-layer" data-layer-id="mf-notation-tick2" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 823.282 741.6929)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-tick4" class="mb-layer" data-layer-id="mf-notation-tick4" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 650.3722 873.8167)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-tick8" class="mb-layer" data-layer-id="mf-notation-tick8" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 231.9338 811.7036)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-tick10" class="mb-layer" data-layer-id="mf-notation-tick10" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 113.9707 625.4285)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-tick14" class="mb-layer" data-layer-id="mf-notation-tick14" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 213.2184 217.1091)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-tick16" class="mb-layer" data-layer-id="mf-notation-tick16" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 400.5326 103.6216)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-tick20" class="mb-layer" data-layer-id="mf-notation-tick20" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 800.9904 233.9097)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g><g id="mb-mf-notation-tick22" class="mb-layer" data-layer-id="mf-notation-tick22" opacity="1"><use href="#mb-stamp-9" transform="matrix(-1 0 0 -1 902.7443 427.7242)" stroke="#f3ece0" fill="#f3ece0" fill-opacity="0.2"/></g></g></g>
+<g id="mb-mf-fragments" class="mb-layer" data-layer-id="mf-fragments" opacity="1"><g id="mb-mf-fragments.merge" class="mb-layer" data-layer-id="mf-fragments.merge" opacity="1"><g filter="url(#mb-glow-mf-fragments.merge)"><g id="mb-mf-fragments-sq0" class="mb-layer" data-layer-id="mf-fragments-sq0" opacity="1"><use href="#mb-stamp-10" transform="matrix(1 0 0 1 70.1226 637.5893)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq1" class="mb-layer" data-layer-id="mf-fragments-sq1" opacity="1"><use href="#mb-stamp-11" transform="matrix(1 0 0 1 263.8109 114.1983)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq2" class="mb-layer" data-layer-id="mf-fragments-sq2" opacity="1"><use href="#mb-stamp-12" transform="matrix(1 0 0 1 619.7845 54.507)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq3" class="mb-layer" data-layer-id="mf-fragments-sq3" opacity="1"><use href="#mb-stamp-13" transform="matrix(1 0 0 1 101.4088 725.784)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq4" class="mb-layer" data-layer-id="mf-fragments-sq4" opacity="1"><use href="#mb-stamp-14" transform="matrix(1 0 0 1 424.1485 44.4317)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq5" class="mb-layer" data-layer-id="mf-fragments-sq5" opacity="1"><use href="#mb-stamp-15" transform="matrix(1 0 0 1 887.8029 266.4379)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g></g></g><g id="mb-mf-fragments.merge--2" class="mb-layer" data-layer-id="mf-fragments.merge" opacity="1"><g filter="url(#mb-glow-mf-fragments.merge)"><g id="mb-mf-fragments-sq0--2" class="mb-layer" data-layer-id="mf-fragments-sq0" opacity="1"><use href="#mb-stamp-10" transform="matrix(-1 0 0 -1 929.8774 362.4107)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq1--2" class="mb-layer" data-layer-id="mf-fragments-sq1" opacity="1"><use href="#mb-stamp-11" transform="matrix(-1 0 0 -1 736.1891 885.8017)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq2--2" class="mb-layer" data-layer-id="mf-fragments-sq2" opacity="1"><use href="#mb-stamp-12" transform="matrix(-1 0 0 -1 380.2155 945.493)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq3--2" class="mb-layer" data-layer-id="mf-fragments-sq3" opacity="1"><use href="#mb-stamp-13" transform="matrix(-1 0 0 -1 898.5912 274.216)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq4--2" class="mb-layer" data-layer-id="mf-fragments-sq4" opacity="1"><use href="#mb-stamp-14" transform="matrix(-1 0 0 -1 575.8515 955.5683)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g><g id="mb-mf-fragments-sq5--2" class="mb-layer" data-layer-id="mf-fragments-sq5" opacity="1"><use href="#mb-stamp-15" transform="matrix(-1 0 0 -1 112.1971 733.5621)" stroke="#f0c400" fill="#f0c400" fill-opacity="0.7"/></g></g></g></g>
+</svg>
