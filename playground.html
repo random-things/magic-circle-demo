@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acta — Playground</title>
+    <script type="module" crossorigin src="./assets/playground-B-y3u0-H.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/_commonjsHelpers-B0YvOIkj.js">
+    <link rel="modulepreload" crossorigin href="./assets/engineWorker-CHf9l57P.js">
+    <link rel="stylesheet" crossorigin href="./assets/playground-lD1QGlqA.css">
+  </head>
+  <body>
+    <header>
+      <h1>Playground</h1>
+      <button id="run" type="button" title="Run (⌘/Ctrl+Enter)">Run</button>
+      <button id="shadow" type="button" title="Save the selection as A's version (⌘/Ctrl+Shift+S)" disabled>Shadow</button>
+      <select id="preview-mode" aria-label="Preview layout">
+        <option value="1">Single</option>
+        <option value="2">2 × 2</option>
+        <option value="3">3 × 3</option>
+        <option id="preview-ab" value="ab" disabled>A/B</option>
+      </select>
+      <select id="examples" aria-label="Open an example">
+        <option value="">Examples…</option>
+      </select>
+      <label id="caret-halo-option" title="Highlight in the drawing what the code at the text cursor drew">
+        <input id="caret-halo" type="checkbox" checked /> Highlight cursor in drawing
+      </label>
+      <span id="status" role="status"></span>
+      <button id="report-count" type="button" title="Show the reports" hidden></button>
+      <span id="example-changed" role="status" hidden>
+        <span id="example-changed-text"></span>
+        <button id="example-reload" type="button" title="Replace the draft with the example as it is now (undo brings the draft back)">
+          Load new version
+        </button>
+        <button id="example-keep" type="button" title="Keep the draft and stop mentioning this change">Keep draft</button>
+      </span>
+      <button id="reference-toggle" type="button" aria-controls="reference" aria-pressed="true" title="Show or hide the reference">
+        Reference
+      </button>
+      <button id="shortcuts-button" type="button" popovertarget="shortcuts">Shortcuts</button>
+      <a href="./">Plate</a>
+      <div id="shortcuts" popover>
+        <h2>Anywhere</h2>
+        <dl>
+          <div>
+            <dt><kbd>⌘/Ctrl</kbd> <kbd>Enter</kbd></dt>
+            <dd>Run, replacing a drawing in progress</dd>
+          </div>
+          <div>
+            <dt><kbd>Escape</kbd></dt>
+            <dd>Close a menu, this list or find</dd>
+          </div>
+        </dl>
+        <h2>In the text</h2>
+        <dl>
+          <div>
+            <dt><kbd>⌘/Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd></dt>
+            <dd>Shadow the selection</dd>
+          </div>
+          <div>
+            <dt><kbd>Ctrl</kbd> <kbd>Space</kbd></dt>
+            <dd>Suggest</dd>
+          </div>
+          <div>
+            <dt><kbd>Tab</kbd></dt>
+            <dd>Take a suggestion, or insert two spaces</dd>
+          </div>
+          <div>
+            <dt><kbd>⌘/Ctrl</kbd> <kbd>F</kbd></dt>
+            <dd>Find and replace</dd>
+          </div>
+          <div>
+            <dt><kbd>⌘/Ctrl</kbd> <kbd>/</kbd></dt>
+            <dd>Comment or uncomment the lines</dd>
+          </div>
+          <div>
+            <dt><kbd>Alt</kbd> <kbd>↑</kbd> / <kbd>↓</kbd></dt>
+            <dd>Move the lines</dd>
+          </div>
+          <div>
+            <dt><kbd>F8</kbd> / <kbd>Shift</kbd> <kbd>F8</kbd></dt>
+            <dd>Next or previous report</dd>
+          </div>
+          <div>
+            <dt><kbd>⌘/Ctrl</kbd> <kbd>Z</kbd> / <kbd>Shift</kbd> <kbd>Z</kbd></dt>
+            <dd>Undo or redo</dd>
+          </div>
+        </dl>
+        <h2>In a query</h2>
+        <dl>
+          <div>
+            <dt><kbd>Enter</kbd></dt>
+            <dd>Run the query</dd>
+          </div>
+          <div>
+            <dt><kbd>Ctrl</kbd> <kbd>Space</kbd></dt>
+            <dd>Suggest ids, kinds and pseudo-classes</dd>
+          </div>
+        </dl>
+        <h2>On the drawing</h2>
+        <dl>
+          <div>
+            <dt>Scroll or pinch</dt>
+            <dd>Zoom (Single)</dd>
+          </div>
+          <div>
+            <dt>Drag</dt>
+            <dd>Pan (Single)</dd>
+          </div>
+          <div>
+            <dt>Double-click</dt>
+            <dd>Fit (Single)</dd>
+          </div>
+          <div>
+            <dt>Click</dt>
+            <dd>Go to the source of what was clicked</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+    <main>
+      <div id="source">
+        <section id="source-a" class="source-version" aria-labelledby="source-a-heading" hidden>
+          <div class="source-heading">
+            <h2 id="source-a-heading">Document A</h2>
+          </div>
+          <div id="editor-a" class="editor"></div>
+        </section>
+        <section class="source-version" aria-label="Document B">
+          <div id="source-b-heading" class="source-heading" hidden>
+            <h2>Document B</h2>
+            <button id="keep-b" type="button">Keep B</button>
+            <button id="restore-a" type="button">Restore A</button>
+          </div>
+          <div id="editor" class="editor"></div>
+        </section>
+        <section id="drawing-query" aria-labelledby="query-title">
+          <div id="query-title">Query drawing <span>Enter runs a query</span></div>
+          <div id="query-rows"></div>
+          <template id="query-row">
+            <form class="query-row">
+              <div class="query-controls">
+                <span class="query-number" aria-hidden="true"></span>
+                <div class="query-selector"></div>
+                <input class="query-swatch" type="color" />
+                <button type="button" class="query-visibility">Hide</button>
+                <button type="button" class="query-more" aria-expanded="false" aria-haspopup="true" title="Style, order and removal">
+                  ⋯
+                </button>
+              </div>
+              <div class="query-options" popover>
+                <fieldset class="query-mode">
+                  <label><input type="radio" name="mode" value="outline" checked /> Outline</label>
+                  <label><input type="radio" name="mode" value="fill" /> Fill</label>
+                </fieldset>
+                <label class="query-width">
+                  Width
+                  <input type="number" min="0.5" max="8" step="0.5" value="1" />
+                </label>
+                <hr />
+                <button type="button" class="query-up">Move up</button>
+                <button type="button" class="query-down">Move down</button>
+                <hr />
+                <button type="button" class="query-remove">Remove</button>
+              </div>
+              <div class="query-status" role="status"></div>
+              <details class="query-results" hidden>
+                <summary></summary>
+                <div class="query-matches"></div>
+              </details>
+            </form>
+          </template>
+          <div class="query-controls">
+            <button id="query-add" type="button">Add query</button>
+            <button id="query-clear" type="button">Clear all</button>
+          </div>
+        </section>
+      </div>
+      <div
+        id="panel-divider"
+        role="separator"
+        tabindex="0"
+        aria-label="Source panel width"
+        aria-controls="source"
+        aria-orientation="vertical"
+        aria-valuemin="20"
+        aria-valuemax="80"
+        aria-valuenow="50"
+      ></div>
+      <section class="result">
+        <div id="preview">
+          <div id="preview-opacity" class="query-opacity" hidden>
+            <label for="query-opacity">Background opacity</label>
+            <input id="query-opacity" type="range" min="0" max="100" value="100" aria-valuetext="100%" />
+            <output id="query-opacity-value" for="query-opacity" aria-hidden="true">100%</output>
+          </div>
+          <button id="preview-fit" type="button" title="Fit the drawing to the preview (or double-click it)" hidden disabled>Fit</button>
+          <div id="output"></div>
+          <p id="edited" hidden>Edited since this drawing · Run to update</p>
+          <ul id="reports" tabindex="-1" aria-label="Reports"></ul>
+        </div>
+        <div
+          id="reference-divider"
+          role="separator"
+          tabindex="0"
+          aria-label="Preview height"
+          aria-controls="preview"
+          aria-orientation="horizontal"
+          aria-valuemin="15"
+          aria-valuemax="85"
+          aria-valuenow="67"
+        ></div>
+        <section id="reference" aria-labelledby="reference-title">
+          <header id="reference-head">
+            <h2 id="reference-title">Reference</h2>
+            <div
+              id="reference-wrap"
+              role="slider"
+              tabindex="0"
+              aria-label="Text wrap width"
+              aria-controls="reference-content"
+              aria-orientation="horizontal"
+              title="Drag to set where the text wraps (double-click to reset)"
+            ></div>
+            <fieldset id="reference-layers" class="docs-layers"></fieldset>
+            <button id="reference-close" type="button" aria-label="Close the reference" title="Close the reference">×</button>
+          </header>
+          <div id="reference-content"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

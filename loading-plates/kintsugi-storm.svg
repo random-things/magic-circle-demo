@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" style="--last-layer-delay:1260ms;--stroke-duration:920ms" data-glow=""><style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  [data-playback="demo"] {
+    --duration-scale: 2;
+  }
+  [data-playback="startup"] {
+    --erase-animation: none;
+  }
+  [data-playback] {
+    --draw-duration: calc(var(--sequential-duration, 2180ms) * var(--duration-scale, 1));
+    --draw-end: var(--pen-draw-end, var(--draw-duration));
+    --glow-fade: calc(550ms * var(--duration-scale, 1));
+    --erase-start: calc(var(--draw-end) + 2 * var(--glow-fade) + 5000ms);
+    --trace-duration: calc(var(--stroke-duration) * var(--duration-scale, 1));
+    --reveal-duration: calc(400ms * var(--duration-scale, 1));
+  }
+  svg[data-playback][data-write] {
+    animation: write var(--draw-duration) linear backwards,
+      var(--erase-animation, write) var(--draw-duration) ease-in-out var(--erase-start) reverse forwards;
+  }
+  svg[data-playback] :is([data-draw], [data-reveal], [data-gallery-fill-complete]) {
+    --trace-delay: calc(var(--draw-delay) * var(--duration-scale, 1));
+    --reveal-delay: calc(var(--trace-delay) + var(--trace-duration) - var(--reveal-duration));
+    --erase-delay: calc(var(--erase-start) + (var(--last-layer-delay) - var(--draw-delay)) * var(--duration-scale, 1));
+  }
+  svg[data-playback] [data-draw]:not([data-masked]) {
+    animation: trace var(--trace-duration) linear var(--trace-delay) backwards,
+      var(--erase-animation, trace) var(--trace-duration) ease-in-out var(--erase-delay) reverse forwards;
+  }
+  svg[data-playback]:not([data-write]) [data-reveal] {
+    animation: var(--reveal-animation, reveal) var(--reveal-duration) var(--reveal-easing, ease-out) var(--reveal-delay) backwards,
+      var(--erase-animation, var(--reveal-animation, reveal)) var(--reveal-duration) ease-in var(--erase-delay) reverse forwards;
+  }
+  svg[data-playback]:not([data-sequential]) [data-fill-reveal] {
+    --reveal-animation: color-in;
+    --reveal-easing: linear;
+  }
+  svg[data-playback] [data-glyph-reveal] {
+    --reveal-animation: glyph-reveal;
+  }
+  svg[data-playback]:not([data-sequential]) [data-glyph-reveal] {
+    --glyph-travel: calc(var(--trace-duration) - var(--reveal-duration));
+    animation: glyph-reveal var(--reveal-duration) ease-out calc(var(--trace-delay) + var(--glyph-position) * var(--glyph-travel)) backwards,
+      var(--erase-animation, glyph-reveal) var(--reveal-duration) ease-in calc(var(--erase-delay) + (1 - var(--glyph-position)) * var(--glyph-travel)) reverse forwards;
+  }
+  svg[data-playback][data-sequential] [data-draw]:not([data-masked]) {
+    animation: var(--trace-animation, trace) var(--line-duration) var(--line-easing, linear) var(--line-delay) backwards,
+      var(--erase-animation, var(--trace-animation, trace)) var(--trace-duration) ease-in-out var(--erase-delay) reverse forwards;
+  }
+  svg[data-playback][data-sequential] [data-gallery-brush] {
+    --trace-animation: brush;
+  }
+  svg[data-playback][data-sequential] [data-gallery-fill-complete] {
+    animation: reveal 0s linear var(--fill-complete) backwards,
+      var(--erase-animation, reveal) var(--trace-duration) ease-in-out var(--erase-delay) reverse forwards;
+  }
+  svg[data-playback][data-sequential] [data-reveal] {
+    animation: var(--reveal-animation, reveal) var(--line-duration) linear var(--line-delay) backwards,
+      var(--erase-animation, var(--reveal-animation, reveal)) var(--reveal-duration) ease-in var(--erase-delay) reverse forwards;
+  }
+  svg[data-playback] [data-glow-source] {
+    filter: none;
+  }
+  svg[data-sequential] &gt; [data-gallery-pen-clock] {
+    animation: pen-clock var(--draw-duration) linear both;
+  }
+  svg[data-gallery-pen-overlay] {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+  }
+  @keyframes pen-clock {
+    from { --gallery-pen-clock: 0; }
+    to { --gallery-pen-clock: 1; }
+  }
+  [data-gallery-frame] {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100%;
+  }
+  [data-gallery-frame] &gt; div, [data-gallery-frame] &gt; canvas {
+    width: 100%;
+    height: 100%;
+    animation: crossfade-glow var(--glow-fade) ease-out var(--draw-end) forwards,
+      var(--erase-animation, crossfade-glow) var(--glow-fade) ease-in-out calc(var(--erase-start) - var(--glow-fade)) reverse forwards;
+  }
+  [data-gallery-frame] &gt; div {
+    --unlit-opacity: 1;
+    --lit-opacity: 0;
+  }
+  [data-gallery-frame] &gt; canvas {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+    mix-blend-mode: plus-lighter;
+    opacity: 0;
+    --unlit-opacity: 0;
+    --lit-opacity: 1;
+  }
+  @keyframes crossfade-glow {
+    from { opacity: var(--unlit-opacity); }
+    to { opacity: var(--lit-opacity); }
+  }
+  @keyframes trace {
+    from { stroke-dasharray: 1 1; stroke-dashoffset: 1; fill-opacity: 0; }
+    to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  }
+  @keyframes brush {
+    from { visibility: hidden; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    to { visibility: visible; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  }
+  /* A drawing held back until its turn is hidden: opacity 0 is not painted, where glyphs left at fill-opacity 0 are repainted
+     every frame (galleryLoop's releaseDrawingsAsTheyFall). */
+  svg[data-playback] [data-awaiting] {
+    opacity: 0;
+  }
+  @keyframes reveal {
+    from { opacity: 0; }
+  }
+  /* A glyph is one unstroked text leaf, so its fill's opacity is its opacity. An opacity animation would give each of a
+     plate's thousands of glyphs its own compositor layer. */
+  @keyframes glyph-reveal {
+    from { fill-opacity: 0; }
+  }
+  @keyframes color-in {
+    from { clip-path: inset(0 100% 0 0) fill-box; }
+    to { clip-path: inset(0) fill-box; }
+  }
+  @keyframes write {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+</style>
+<defs>
+      <filter id="mb-stroke-glow-ks-lacquer.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-stroke-glow-ks-gold-echo.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-stroke-glow-ks-gold-offset.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#ff6b3d" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-stroke-glow-ks-veins-gold.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-stroke-glow-ks-veins-copper.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#d4894c" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-ks-shards.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-ks-shards-drift.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-ks-shards-inner.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-stroke-glow-ks-maki-e.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-glow-ks-heart.merge" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="mb-stroke-glow-ks-pollen.content" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.8" result="blur2"/>
+        <feFlood flood-color="#e8c547" flood-opacity="0.85" result="color"/>
+        <feComposite in="color" in2="blur2" operator="in" result="glowOuter"/>
+        <feComposite in="color" in2="blur1" operator="in" result="glowInner"/>
+        <feMerge result="galleryHalo"><feMergeNode in="glowOuter"/><feMergeNode in="glowInner"/></feMerge><feComponentTransfer in="galleryHalo" result="galleryBrightHalo"><feFuncA type="linear" slope="2"/></feComponentTransfer><feMerge>
+          
+          
+          <feMergeNode in="galleryBrightHalo"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter></defs>
+<g id="mb-ks-lacquer" class="mb-layer" data-layer-id="ks-lacquer" opacity="1" style="--draw-delay:0ms"><path d="M 500 49.5 L 539.2 51.8 L 578.4 54.9 L 616.3 65.8 L 652.9 79.7 L 687.7 97.3 L 724.4 111.3 L 757.8 131.8 L 789.5 154.9 L 818.8 181.2 L 840.5 214.2 L 870.2 240.7 L 889.3 275.2 L 905.3 310.9 L 922.0 346.3 L 934.7 383.5 L 938.7 422.6 L 946.0 460.9 L 945.2 500 L 949.4 539.3 L 940.5 577.6 L 936.4 616.9 L 919.0 652.5 L 904.7 688.7 L 888.4 724.3 L 866.6 756.7 L 841.5 786.5 L 816.7 816.7 L 785.6 840.4 L 754.7 863.8 L 725.0 889.8 L 689.5 906.5 L 653.7 922.3 L 615.1 929.8 L 577.6 940.2 L 539.0 945.9 L 500 946.7 L 460.9 946.8 L 422.7 938.3 L 384.7 930.2 L 346.7 920.9 L 311.4 904.3 L 276.5 887.0 L 241.4 869.2 L 212.5 842.5 L 181.9 818.0 L 155.9 788.7 L 134.2 756.1 L 112.0 724 L 96.9 687.9 L 76.9 653.9 L 68.0 615.7 L 58.1 577.9 L 57.6 538.7 L 51.0 500 L 51.1 460.7 L 56.1 421.7 L 65.6 383.6 L 79.4 346.9 L 90.7 309.1 L 111.4 275.6 L 129.7 240.7 L 155.6 211.0 L 182.5 182.5 L 212.5 157.4 L 242.4 132.2 L 277.0 113.8 L 309.5 91.6 L 347.3 80.6 L 384.3 68.3 L 422.6 61.4 L 460.7 51.3 L 500 48.9" fill="none" stroke="#3a2218" stroke-width="2.295" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-stroke-glow-ks-lacquer.content)" data-draw="" pathLength="1" data-glow-source=""/></g>
+<g id="mb-ks-gold-echo" class="mb-layer" data-layer-id="ks-gold-echo" opacity="0.32" style="--draw-delay:180ms"><g fill="none" stroke="#e8c547" stroke-width="4.32" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-stroke-glow-ks-gold-echo.content)" data-glow-source=""><path d="M 500 102.2 L 641.3 111.5" data-draw="" pathLength="1"/><path d="M 500 102.2 L 524.2 186.5" data-draw="" pathLength="1"/><path d="M 641.3 111.5 L 766.9 181.8" data-draw="" pathLength="1"/><path d="M 641.3 111.5 L 743.6 311.5" data-draw="" pathLength="1"/><path d="M 766.9 181.8 L 849.0 298.4" data-draw="" pathLength="1"/><path d="M 766.9 181.8 L 743.6 311.5" data-draw="" pathLength="1"/><path d="M 849.0 298.4 L 896.8 430.0" data-draw="" pathLength="1"/><path d="M 849.0 298.4 L 743.6 311.5" data-draw="" pathLength="1"/><path d="M 896.8 430.0 L 908.0 571.9" data-draw="" pathLength="1"/><path d="M 896.8 430.0 L 724.7 517.9" data-draw="" pathLength="1"/><path d="M 908.0 571.9 L 849.1 701.5" data-draw="" pathLength="1"/><path d="M 908.0 571.9 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 849.1 701.5 L 767.4 818.7" data-draw="" pathLength="1"/><path d="M 849.1 701.5 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 767.4 818.7 L 642.0 890.3" data-draw="" pathLength="1"/><path d="M 767.4 818.7 L 558.6 812.2" data-draw="" pathLength="1"/><path d="M 642.0 890.3 L 500 914.4" data-draw="" pathLength="1"/><path d="M 642.0 890.3 L 558.6 812.2" data-draw="" pathLength="1"/><path d="M 500 914.4 L 358.8 887.8" data-draw="" pathLength="1"/><path d="M 500 914.4 L 558.6 812.2" data-draw="" pathLength="1"/><path d="M 358.8 887.8 L 240.8 808.8" data-draw="" pathLength="1"/><path d="M 358.8 887.8 L 321.1 684.8" data-draw="" pathLength="1"/><path d="M 240.8 808.8 L 143.1 706.0" data-draw="" pathLength="1"/><path d="M 240.8 808.8 L 321.1 684.8" data-draw="" pathLength="1"/><path d="M 143.1 706.0 L 101.3 570.3" data-draw="" pathLength="1"/><path d="M 143.1 706.0 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 101.3 570.3 L 104.4 430.2" data-draw="" pathLength="1"/><path d="M 101.3 570.3 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 104.4 430.2 L 139.6 291.9" data-draw="" pathLength="1"/><path d="M 104.4 430.2 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 139.6 291.9 L 236.7 186.2" data-draw="" pathLength="1"/><path d="M 139.6 291.9 L 296.9 256.1" data-draw="" pathLength="1"/><path d="M 236.7 186.2 L 360.5 116.7" data-draw="" pathLength="1"/><path d="M 236.7 186.2 L 296.9 256.1" data-draw="" pathLength="1"/><path d="M 360.5 116.7 L 500 102.2" data-draw="" pathLength="1"/><path d="M 360.5 116.7 L 524.2 186.5" data-draw="" pathLength="1"/><path d="M 495.5 494.5 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 495.5 494.5 L 521.9 425.5" data-draw="" pathLength="1"/><path d="M 521.9 425.5 L 495.5 494.5" data-draw="" pathLength="1"/><path d="M 615.7 482.7 L 686.5 408.3" data-draw="" pathLength="1"/><path d="M 532.8 555.6 L 495.5 494.5" data-draw="" pathLength="1"/><path d="M 532.8 555.6 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 424.6 573.5 L 359.5 592.6" data-draw="" pathLength="1"/><path d="M 443.9 472.0 L 495.5 494.5" data-draw="" pathLength="1"/><path d="M 522.1 350.0 L 521.9 425.5" data-draw="" pathLength="1"/><path d="M 522.1 350.0 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 686.5 408.3 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 724.7 517.9 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 615.6 638.4 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 615.6 638.4 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 456.6 680.4 L 424.6 573.5" data-draw="" pathLength="1"/><path d="M 359.5 592.6 L 424.6 573.5" data-draw="" pathLength="1"/><path d="M 344.4 468.0 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 344.4 468.0 L 359.5 592.6" data-draw="" pathLength="1"/><path d="M 404.6 385.4 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 524.2 186.5 L 522.1 350.0" data-draw="" pathLength="1"/><path d="M 743.6 311.5 L 686.5 408.3" data-draw="" pathLength="1"/><path d="M 743.6 311.5 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 723.7 612.9 L 724.7 517.9" data-draw="" pathLength="1"/><path d="M 558.6 812.2 L 456.6 680.4" data-draw="" pathLength="1"/><path d="M 321.1 684.8 L 359.5 592.6" data-draw="" pathLength="1"/><path d="M 321.1 684.8 L 424.6 573.5" data-draw="" pathLength="1"/><path d="M 197.0 504.7 L 344.4 468.0" data-draw="" pathLength="1"/><path d="M 296.9 256.1 L 404.6 385.4" data-draw="" pathLength="1"/></g></g>
+<g id="mb-ks-gold-offset" class="mb-layer" data-layer-id="ks-gold-offset" opacity="0.55" style="--draw-delay:180ms"><g fill="none" stroke="#ff6b3d" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-stroke-glow-ks-gold-offset.content)" data-glow-source=""><path d="M 502.2 100.6 L 643.5 109.9" data-draw="" pathLength="1"/><path d="M 502.2 100.6 L 526.4 184.9" data-draw="" pathLength="1"/><path d="M 643.5 109.9 L 769.1 180.2" data-draw="" pathLength="1"/><path d="M 643.5 109.9 L 745.8 309.9" data-draw="" pathLength="1"/><path d="M 769.1 180.2 L 851.2 296.8" data-draw="" pathLength="1"/><path d="M 769.1 180.2 L 745.8 309.9" data-draw="" pathLength="1"/><path d="M 851.2 296.8 L 899.0 428.4" data-draw="" pathLength="1"/><path d="M 851.2 296.8 L 745.8 309.9" data-draw="" pathLength="1"/><path d="M 899.0 428.4 L 910.2 570.3" data-draw="" pathLength="1"/><path d="M 899.0 428.4 L 726.9 516.3" data-draw="" pathLength="1"/><path d="M 910.2 570.3 L 851.3 699.9" data-draw="" pathLength="1"/><path d="M 910.2 570.3 L 725.9 611.3" data-draw="" pathLength="1"/><path d="M 851.3 699.9 L 769.6 817.1" data-draw="" pathLength="1"/><path d="M 851.3 699.9 L 725.9 611.3" data-draw="" pathLength="1"/><path d="M 769.6 817.1 L 644.2 888.7" data-draw="" pathLength="1"/><path d="M 769.6 817.1 L 560.8 810.6" data-draw="" pathLength="1"/><path d="M 644.2 888.7 L 502.2 912.8" data-draw="" pathLength="1"/><path d="M 644.2 888.7 L 560.8 810.6" data-draw="" pathLength="1"/><path d="M 502.2 912.8 L 361.0 886.2" data-draw="" pathLength="1"/><path d="M 502.2 912.8 L 560.8 810.6" data-draw="" pathLength="1"/><path d="M 361.0 886.2 L 243.0 807.2" data-draw="" pathLength="1"/><path d="M 361.0 886.2 L 323.3 683.2" data-draw="" pathLength="1"/><path d="M 243.0 807.2 L 145.3 704.4" data-draw="" pathLength="1"/><path d="M 243.0 807.2 L 323.3 683.2" data-draw="" pathLength="1"/><path d="M 145.3 704.4 L 103.5 568.7" data-draw="" pathLength="1"/><path d="M 145.3 704.4 L 199.2 503.1" data-draw="" pathLength="1"/><path d="M 103.5 568.7 L 106.6 428.6" data-draw="" pathLength="1"/><path d="M 103.5 568.7 L 199.2 503.1" data-draw="" pathLength="1"/><path d="M 106.6 428.6 L 141.8 290.3" data-draw="" pathLength="1"/><path d="M 106.6 428.6 L 199.2 503.1" data-draw="" pathLength="1"/><path d="M 141.8 290.3 L 238.9 184.6" data-draw="" pathLength="1"/><path d="M 141.8 290.3 L 299.1 254.5" data-draw="" pathLength="1"/><path d="M 238.9 184.6 L 362.7 115.1" data-draw="" pathLength="1"/><path d="M 238.9 184.6 L 299.1 254.5" data-draw="" pathLength="1"/><path d="M 362.7 115.1 L 502.2 100.6" data-draw="" pathLength="1"/><path d="M 362.7 115.1 L 526.4 184.9" data-draw="" pathLength="1"/></g></g>
+<g id="mb-ks-veins-gold" class="mb-layer" data-layer-id="ks-veins-gold" opacity="1" style="--draw-delay:360ms"><g fill="none" stroke="#e8c547" stroke-width="2.4975" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-stroke-glow-ks-veins-gold.content)" data-glow-source=""><path d="M 500 102.2 L 641.3 111.5" data-draw="" pathLength="1"/><path d="M 500 102.2 L 524.2 186.5" data-draw="" pathLength="1"/><path d="M 641.3 111.5 L 766.9 181.8" data-draw="" pathLength="1"/><path d="M 641.3 111.5 L 743.6 311.5" data-draw="" pathLength="1"/><path d="M 766.9 181.8 L 849.0 298.4" data-draw="" pathLength="1"/><path d="M 766.9 181.8 L 743.6 311.5" data-draw="" pathLength="1"/><path d="M 849.0 298.4 L 896.8 430.0" data-draw="" pathLength="1"/><path d="M 849.0 298.4 L 743.6 311.5" data-draw="" pathLength="1"/><path d="M 896.8 430.0 L 908.0 571.9" data-draw="" pathLength="1"/><path d="M 896.8 430.0 L 724.7 517.9" data-draw="" pathLength="1"/><path d="M 908.0 571.9 L 849.1 701.5" data-draw="" pathLength="1"/><path d="M 908.0 571.9 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 849.1 701.5 L 767.4 818.7" data-draw="" pathLength="1"/><path d="M 849.1 701.5 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 767.4 818.7 L 642.0 890.3" data-draw="" pathLength="1"/><path d="M 767.4 818.7 L 558.6 812.2" data-draw="" pathLength="1"/><path d="M 642.0 890.3 L 500 914.4" data-draw="" pathLength="1"/><path d="M 642.0 890.3 L 558.6 812.2" data-draw="" pathLength="1"/><path d="M 500 914.4 L 358.8 887.8" data-draw="" pathLength="1"/><path d="M 500 914.4 L 558.6 812.2" data-draw="" pathLength="1"/><path d="M 358.8 887.8 L 240.8 808.8" data-draw="" pathLength="1"/><path d="M 358.8 887.8 L 321.1 684.8" data-draw="" pathLength="1"/><path d="M 240.8 808.8 L 143.1 706.0" data-draw="" pathLength="1"/><path d="M 240.8 808.8 L 321.1 684.8" data-draw="" pathLength="1"/><path d="M 143.1 706.0 L 101.3 570.3" data-draw="" pathLength="1"/><path d="M 143.1 706.0 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 101.3 570.3 L 104.4 430.2" data-draw="" pathLength="1"/><path d="M 101.3 570.3 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 104.4 430.2 L 139.6 291.9" data-draw="" pathLength="1"/><path d="M 104.4 430.2 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 139.6 291.9 L 236.7 186.2" data-draw="" pathLength="1"/><path d="M 139.6 291.9 L 296.9 256.1" data-draw="" pathLength="1"/><path d="M 236.7 186.2 L 360.5 116.7" data-draw="" pathLength="1"/><path d="M 236.7 186.2 L 296.9 256.1" data-draw="" pathLength="1"/><path d="M 360.5 116.7 L 500 102.2" data-draw="" pathLength="1"/><path d="M 360.5 116.7 L 524.2 186.5" data-draw="" pathLength="1"/><path d="M 495.5 494.5 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 495.5 494.5 L 521.9 425.5" data-draw="" pathLength="1"/><path d="M 521.9 425.5 L 495.5 494.5" data-draw="" pathLength="1"/><path d="M 615.7 482.7 L 686.5 408.3" data-draw="" pathLength="1"/><path d="M 532.8 555.6 L 495.5 494.5" data-draw="" pathLength="1"/><path d="M 532.8 555.6 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 424.6 573.5 L 359.5 592.6" data-draw="" pathLength="1"/><path d="M 443.9 472.0 L 495.5 494.5" data-draw="" pathLength="1"/><path d="M 522.1 350.0 L 521.9 425.5" data-draw="" pathLength="1"/><path d="M 522.1 350.0 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 686.5 408.3 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 724.7 517.9 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 615.6 638.4 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 615.6 638.4 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 456.6 680.4 L 424.6 573.5" data-draw="" pathLength="1"/><path d="M 359.5 592.6 L 424.6 573.5" data-draw="" pathLength="1"/><path d="M 344.4 468.0 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 344.4 468.0 L 359.5 592.6" data-draw="" pathLength="1"/><path d="M 404.6 385.4 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 524.2 186.5 L 522.1 350.0" data-draw="" pathLength="1"/><path d="M 743.6 311.5 L 686.5 408.3" data-draw="" pathLength="1"/><path d="M 743.6 311.5 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 723.7 612.9 L 724.7 517.9" data-draw="" pathLength="1"/><path d="M 558.6 812.2 L 456.6 680.4" data-draw="" pathLength="1"/><path d="M 321.1 684.8 L 359.5 592.6" data-draw="" pathLength="1"/><path d="M 321.1 684.8 L 424.6 573.5" data-draw="" pathLength="1"/><path d="M 197.0 504.7 L 344.4 468.0" data-draw="" pathLength="1"/><path d="M 296.9 256.1 L 404.6 385.4" data-draw="" pathLength="1"/></g></g>
+<g id="mb-ks-veins-copper" class="mb-layer" data-layer-id="ks-veins-copper" opacity="1" style="--draw-delay:540ms"><g fill="none" stroke="#d4894c" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-stroke-glow-ks-veins-copper.content)" data-glow-source=""><path d="M 641.3 111.5 L 524.2 186.5" data-draw="" pathLength="1"/><path d="M 849.0 298.4 L 743.6 311.5" data-draw="" pathLength="1"/><path d="M 908.0 571.9 L 724.7 517.9" data-draw="" pathLength="1"/><path d="M 767.4 818.7 L 723.7 612.9" data-draw="" pathLength="1"/><path d="M 500 914.4 L 558.6 812.2" data-draw="" pathLength="1"/><path d="M 240.8 808.8 L 321.1 684.8" data-draw="" pathLength="1"/><path d="M 101.3 570.3 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 139.6 291.9 L 197.0 504.7" data-draw="" pathLength="1"/><path d="M 360.5 116.7 L 296.9 256.1" data-draw="" pathLength="1"/><path d="M 495.5 494.5 L 532.8 555.6" data-draw="" pathLength="1"/><path d="M 615.7 482.7 L 521.9 425.5" data-draw="" pathLength="1"/><path d="M 424.6 573.5 L 443.9 472.0" data-draw="" pathLength="1"/><path d="M 522.1 350.0 L 404.6 385.4" data-draw="" pathLength="1"/><path d="M 724.7 517.9 L 615.7 482.7" data-draw="" pathLength="1"/><path d="M 456.6 680.4 L 359.5 592.6" data-draw="" pathLength="1"/><path d="M 344.4 468.0 L 404.6 385.4" data-draw="" pathLength="1"/><path d="M 524.2 186.5 L 404.6 385.4" data-draw="" pathLength="1"/><path d="M 723.7 612.9 L 615.6 638.4" data-draw="" pathLength="1"/><path d="M 321.1 684.8 L 456.6 680.4" data-draw="" pathLength="1"/><path d="M 296.9 256.1 L 344.4 468.0" data-draw="" pathLength="1"/></g></g>
+<g id="mb-ks-shards" class="mb-layer" data-layer-id="ks-shards" opacity="1" style="--draw-delay:720ms"><g id="mb-ks-shards.merge" class="mb-layer" data-layer-id="ks-shards.merge" opacity="1"><g filter="url(#mb-glow-ks-shards.merge)" data-glow-source=""><g id="mb-ks-shards-0" class="mb-layer" data-layer-id="ks-shards-0" opacity="1"><path d="M 647.4 103.1 L 773.0 173.4 L 749.7 303.1 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-1" class="mb-layer" data-layer-id="ks-shards-1" opacity="1"><path d="M 777.6 173.0 L 859.7 289.6 L 754.2 302.7 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-2" class="mb-layer" data-layer-id="ks-shards-2" opacity="1"><path d="M 907.4 430.2 L 918.7 572.1 L 735.3 518.1 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-3" class="mb-layer" data-layer-id="ks-shards-3" opacity="1"><path d="M 916.9 575.4 L 858.0 705.0 L 732.6 616.4 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-4" class="mb-layer" data-layer-id="ks-shards-4" opacity="1"><path d="M 770.7 825.9 L 645.3 897.5 L 561.9 819.5 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-5" class="mb-layer" data-layer-id="ks-shards-5" opacity="1"><path d="M 643.7 899.7 L 501.7 923.8 L 560.3 821.7 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-6" class="mb-layer" data-layer-id="ks-shards-6" opacity="1"><path d="M 354.5 894.3 L 236.5 815.3 L 316.8 691.3 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-7" class="mb-layer" data-layer-id="ks-shards-7" opacity="1"><path d="M 234.7 814.1 L 137.0 711.3 L 315.0 690.1 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-8" class="mb-layer" data-layer-id="ks-shards-8" opacity="1"><path d="M 89.6 570.3 L 92.8 430.3 L 185.4 504.7 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-9" class="mb-layer" data-layer-id="ks-shards-9" opacity="1"><path d="M 94.9 427.8 L 130.1 289.5 L 187.6 502.2 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-10" class="mb-layer" data-layer-id="ks-shards-10" opacity="1"><path d="M 230.7 176.9 L 354.5 107.5 L 290.9 246.9 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-11" class="mb-layer" data-layer-id="ks-shards-11" opacity="1"><path d="M 359.6 108.8 L 499.1 94.3 L 523.4 178.5 Z" fill="none" stroke="#f5ecd7" stroke-width="1.5525" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g></g></g></g>
+<g id="mb-ks-shards-drift" class="mb-layer" data-layer-id="ks-shards-drift" opacity="1" style="--draw-delay:720ms"><g id="mb-ks-shards-drift.merge" class="mb-layer" data-layer-id="ks-shards-drift.merge" opacity="1"><g filter="url(#mb-glow-ks-shards-drift.merge)" data-glow-source=""><g id="mb-ks-shards-drift-0" class="mb-layer" data-layer-id="ks-shards-drift-0" opacity="1"><path d="M 501.4 92.6 L 642.8 102.0 L 525.7 176.9 Z" fill="none" stroke="#f5ecd7" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-drift-1" class="mb-layer" data-layer-id="ks-shards-drift-1" opacity="1"><path d="M 862.4 292.2 L 910.2 423.8 L 757.0 305.3 Z" fill="none" stroke="#f5ecd7" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-drift-2" class="mb-layer" data-layer-id="ks-shards-drift-2" opacity="1"><path d="M 855.3 706.2 L 773.5 823.3 L 729.9 617.6 Z" fill="none" stroke="#f5ecd7" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-drift-3" class="mb-layer" data-layer-id="ks-shards-drift-3" opacity="1"><path d="M 499.3 923.2 L 358.1 896.7 L 557.9 821.1 Z" fill="none" stroke="#f5ecd7" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-drift-4" class="mb-layer" data-layer-id="ks-shards-drift-4" opacity="1"><path d="M 129.1 709.7 L 87.3 574.0 L 183.1 508.4 Z" fill="none" stroke="#f5ecd7" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-drift-5" class="mb-layer" data-layer-id="ks-shards-drift-5" opacity="1"><path d="M 133.7 286.5 L 230.8 180.7 L 291.0 250.7 Z" fill="none" stroke="#f5ecd7" stroke-width="1.62" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g></g></g></g>
+<g id="mb-ks-shards-inner" class="mb-layer" data-layer-id="ks-shards-inner" opacity="1" style="--draw-delay:900ms"><g id="mb-ks-shards-inner.merge" class="mb-layer" data-layer-id="ks-shards-inner.merge" opacity="1"><g filter="url(#mb-glow-ks-shards-inner.merge)" data-glow-source=""><g id="mb-ks-shards-inner-0" class="mb-layer" data-layer-id="ks-shards-inner-0" opacity="1"><path d="M 522.9 420.2 L 496.4 489.2 L 523.0 344.7 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-1" class="mb-layer" data-layer-id="ks-shards-inner-1" opacity="1"><path d="M 621.0 479.7 L 527.3 422.5 L 691.8 405.3 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-2" class="mb-layer" data-layer-id="ks-shards-inner-2" opacity="1"><path d="M 531.1 560.0 L 423.0 577.9 L 493.8 498.8 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-3" class="mb-layer" data-layer-id="ks-shards-inner-3" opacity="1"><path d="M 417.6 577.1 L 352.4 596.2 L 436.8 475.6 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-4" class="mb-layer" data-layer-id="ks-shards-inner-4" opacity="1"><path d="M 442.0 466.8 L 520.1 420.3 L 493.6 489.3 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-5" class="mb-layer" data-layer-id="ks-shards-inner-5" opacity="1"><path d="M 521.3 344.3 L 521.1 419.8 L 403.7 379.7 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-6" class="mb-layer" data-layer-id="ks-shards-inner-6" opacity="1"><path d="M 692.6 405.0 L 621.8 479.4 L 749.6 308.2 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-7" class="mb-layer" data-layer-id="ks-shards-inner-7" opacity="1"><path d="M 730.9 519.2 L 730.0 614.2 L 622.0 484.0 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-8" class="mb-layer" data-layer-id="ks-shards-inner-8" opacity="1"><path d="M 617.9 640.4 L 535.2 557.6 L 726.1 614.9 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-9" class="mb-layer" data-layer-id="ks-shards-inner-9" opacity="1"><path d="M 452.4 685.9 L 355.3 598.1 L 420.5 579.0 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-10" class="mb-layer" data-layer-id="ks-shards-inner-10" opacity="1"><path d="M 356.9 594.9 L 422.0 575.8 L 318.5 687.1 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-11" class="mb-layer" data-layer-id="ks-shards-inner-11" opacity="1"><path d="M 341.6 466.4 L 401.8 383.8 L 441.1 470.4 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-12" class="mb-layer" data-layer-id="ks-shards-inner-12" opacity="1"><path d="M 399.2 382.3 L 438.5 468.9 L 338.9 464.9 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-13" class="mb-layer" data-layer-id="ks-shards-inner-13" opacity="1"><path d="M 523.9 183.1 L 521.8 346.7 L 404.3 382.0 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-14" class="mb-layer" data-layer-id="ks-shards-inner-14" opacity="1"><path d="M 747.1 310.1 L 728.2 516.5 L 690.0 406.9 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-15" class="mb-layer" data-layer-id="ks-shards-inner-15" opacity="1"><path d="M 730.0 616.0 L 621.9 641.4 L 731.0 520.9 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-16" class="mb-layer" data-layer-id="ks-shards-inner-16" opacity="1"><path d="M 559.8 817.8 L 457.7 686.0 L 616.7 644.0 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-17" class="mb-layer" data-layer-id="ks-shards-inner-17" opacity="1"><path d="M 318.6 687.8 L 357.0 595.7 L 454.1 683.5 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-shards-inner-18" class="mb-layer" data-layer-id="ks-shards-inner-18" opacity="1"><path d="M 190.4 505.4 L 337.7 468.7 L 352.8 593.3 Z" fill="none" stroke="#3a2218" stroke-width="1.2825" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g></g></g></g>
+<g id="mb-ks-maki-e" class="mb-layer" data-layer-id="ks-maki-e" opacity="1" style="--draw-delay:1080ms"><g fill="none" stroke="#e8c547" stroke-width="1.4175" stroke-linecap="round" stroke-linejoin="round" filter="url(#mb-stroke-glow-ks-maki-e.content)" data-glow-source=""><path d="M 509.9 144.3 A 2.2 2.2 0 1 0 514.3 144.3 A 2.2 2.2 0 1 0 509.9 144.3" data-draw="" pathLength="1"/><path d="M 504.4 123.3 A 1.6 1.6 0 1 0 507.6 123.3 A 1.6 1.6 0 1 0 504.4 123.3" data-draw="" pathLength="1"/><path d="M 579.8 149.0 A 3 3 0 1 0 585.8 149.0 A 3 3 0 1 0 579.8 149.0" data-draw="" pathLength="1"/><path d="M 751.4 246.6 A 3.8 3.8 0 1 0 759.0 246.6 A 3.8 3.8 0 1 0 751.4 246.6" data-draw="" pathLength="1"/><path d="M 759.5 214.2 A 1.6 1.6 0 1 0 762.7 214.2 A 1.6 1.6 0 1 0 759.5 214.2" data-draw="" pathLength="1"/><path d="M 794.1 305.0 A 2.2 2.2 0 1 0 798.5 305.0 A 2.2 2.2 0 1 0 794.1 305.0" data-draw="" pathLength="1"/><path d="M 807.7 474.0 A 3 3 0 1 0 813.7 474.0 A 3 3 0 1 0 807.7 474.0" data-draw="" pathLength="1"/><path d="M 852.1 452.0 A 1.6 1.6 0 1 0 855.3 452.0 A 1.6 1.6 0 1 0 852.1 452.0" data-draw="" pathLength="1"/><path d="M 812.1 592.4 A 3.8 3.8 0 1 0 819.7 592.4 A 3.8 3.8 0 1 0 812.1 592.4" data-draw="" pathLength="1"/><path d="M 784.2 657.2 A 2.2 2.2 0 1 0 788.6 657.2 A 2.2 2.2 0 1 0 784.2 657.2" data-draw="" pathLength="1"/><path d="M 816.2 679.4 A 1.6 1.6 0 1 0 819.4 679.4 A 1.6 1.6 0 1 0 816.2 679.4" data-draw="" pathLength="1"/><path d="M 660.0 815.4 A 3 3 0 1 0 666.0 815.4 A 3 3 0 1 0 660.0 815.4" data-draw="" pathLength="1"/><path d="M 596.5 851.3 A 3.8 3.8 0 1 0 604.1 851.3 A 3.8 3.8 0 1 0 596.5 851.3" data-draw="" pathLength="1"/><path d="M 619.6 870.8 A 1.6 1.6 0 1 0 622.8 870.8 A 1.6 1.6 0 1 0 619.6 870.8" data-draw="" pathLength="1"/><path d="M 527.1 863.3 A 2.2 2.2 0 1 0 531.5 863.3 A 2.2 2.2 0 1 0 527.1 863.3" data-draw="" pathLength="1"/><path d="M 336.9 786.3 A 3 3 0 1 0 342.9 786.3 A 3 3 0 1 0 336.9 786.3" data-draw="" pathLength="1"/><path d="M 347.8 837.0 A 1.6 1.6 0 1 0 351.0 837.0 A 1.6 1.6 0 1 0 347.8 837.0" data-draw="" pathLength="1"/><path d="M 277.1 746.8 A 3.8 3.8 0 1 0 284.7 746.8 A 3.8 3.8 0 1 0 277.1 746.8" data-draw="" pathLength="1"/><path d="M 229.9 695.4 A 2.2 2.2 0 1 0 234.3 695.4 A 2.2 2.2 0 1 0 229.9 695.4" data-draw="" pathLength="1"/><path d="M 186.0 700.7 A 1.6 1.6 0 1 0 189.2 700.7 A 1.6 1.6 0 1 0 186.0 700.7" data-draw="" pathLength="1"/><path d="M 146.2 537.5 A 3 3 0 1 0 152.2 537.5 A 3 3 0 1 0 146.2 537.5" data-draw="" pathLength="1"/><path d="M 146.9 467.4 A 3.8 3.8 0 1 0 154.5 467.4 A 3.8 3.8 0 1 0 146.9 467.4" data-draw="" pathLength="1"/><path d="M 126.0 448.8 A 1.6 1.6 0 1 0 129.2 448.8 A 1.6 1.6 0 1 0 126.0 448.8" data-draw="" pathLength="1"/><path d="M 216.0 274.0 A 2.2 2.2 0 1 0 220.4 274.0 A 2.2 2.2 0 1 0 216.0 274.0" data-draw="" pathLength="1"/><path d="M 263.7 221.1 A 3 3 0 1 0 269.7 221.1 A 3 3 0 1 0 263.7 221.1" data-draw="" pathLength="1"/><path d="M 250.1 203.7 A 1.6 1.6 0 1 0 253.3 203.7 A 1.6 1.6 0 1 0 250.1 203.7" data-draw="" pathLength="1"/><path d="M 324.9 186.4 A 3.8 3.8 0 1 0 332.5 186.4 A 3.8 3.8 0 1 0 324.9 186.4" data-draw="" pathLength="1"/><path d="M 492.1 494.5 A 3.4 3.4 0 1 0 498.9 494.5 A 3.4 3.4 0 1 0 492.1 494.5" data-draw="" pathLength="1"/><path d="M 494.1 494.5 A 1.4 1.4 0 1 0 496.9 494.5 A 1.4 1.4 0 1 0 494.1 494.5" data-draw="" pathLength="1"/><path d="M 518.5 425.5 A 3.4 3.4 0 1 0 525.3 425.5 A 3.4 3.4 0 1 0 518.5 425.5" data-draw="" pathLength="1"/><path d="M 520.5 425.5 A 1.4 1.4 0 1 0 523.3 425.5 A 1.4 1.4 0 1 0 520.5 425.5" data-draw="" pathLength="1"/><path d="M 612.3 482.7 A 3.4 3.4 0 1 0 619.1 482.7 A 3.4 3.4 0 1 0 612.3 482.7" data-draw="" pathLength="1"/><path d="M 614.3 482.7 A 1.4 1.4 0 1 0 617.1 482.7 A 1.4 1.4 0 1 0 614.3 482.7" data-draw="" pathLength="1"/><path d="M 529.4 555.6 A 3.4 3.4 0 1 0 536.2 555.6 A 3.4 3.4 0 1 0 529.4 555.6" data-draw="" pathLength="1"/><path d="M 531.4 555.6 A 1.4 1.4 0 1 0 534.2 555.6 A 1.4 1.4 0 1 0 531.4 555.6" data-draw="" pathLength="1"/><path d="M 421.2 573.5 A 3.4 3.4 0 1 0 428.0 573.5 A 3.4 3.4 0 1 0 421.2 573.5" data-draw="" pathLength="1"/><path d="M 423.2 573.5 A 1.4 1.4 0 1 0 426.0 573.5 A 1.4 1.4 0 1 0 423.2 573.5" data-draw="" pathLength="1"/><path d="M 440.5 472.0 A 3.4 3.4 0 1 0 447.3 472.0 A 3.4 3.4 0 1 0 440.5 472.0" data-draw="" pathLength="1"/><path d="M 442.5 472.0 A 1.4 1.4 0 1 0 445.3 472.0 A 1.4 1.4 0 1 0 442.5 472.0" data-draw="" pathLength="1"/><path d="M 518.7 350.0 A 3.4 3.4 0 1 0 525.5 350.0 A 3.4 3.4 0 1 0 518.7 350.0" data-draw="" pathLength="1"/><path d="M 520.7 350.0 A 1.4 1.4 0 1 0 523.5 350.0 A 1.4 1.4 0 1 0 520.7 350.0" data-draw="" pathLength="1"/><path d="M 683.1 408.3 A 3.4 3.4 0 1 0 689.9 408.3 A 3.4 3.4 0 1 0 683.1 408.3" data-draw="" pathLength="1"/><path d="M 685.1 408.3 A 1.4 1.4 0 1 0 687.9 408.3 A 1.4 1.4 0 1 0 685.1 408.3" data-draw="" pathLength="1"/><path d="M 721.3 517.9 A 3.4 3.4 0 1 0 728.1 517.9 A 3.4 3.4 0 1 0 721.3 517.9" data-draw="" pathLength="1"/><path d="M 723.3 517.9 A 1.4 1.4 0 1 0 726.1 517.9 A 1.4 1.4 0 1 0 723.3 517.9" data-draw="" pathLength="1"/><path d="M 612.2 638.4 A 3.4 3.4 0 1 0 619.0 638.4 A 3.4 3.4 0 1 0 612.2 638.4" data-draw="" pathLength="1"/><path d="M 614.2 638.4 A 1.4 1.4 0 1 0 617.0 638.4 A 1.4 1.4 0 1 0 614.2 638.4" data-draw="" pathLength="1"/><path d="M 453.2 680.4 A 3.4 3.4 0 1 0 460 680.4 A 3.4 3.4 0 1 0 453.2 680.4" data-draw="" pathLength="1"/><path d="M 455.2 680.4 A 1.4 1.4 0 1 0 458 680.4 A 1.4 1.4 0 1 0 455.2 680.4" data-draw="" pathLength="1"/><path d="M 356.1 592.6 A 3.4 3.4 0 1 0 362.9 592.6 A 3.4 3.4 0 1 0 356.1 592.6" data-draw="" pathLength="1"/><path d="M 358.1 592.6 A 1.4 1.4 0 1 0 360.9 592.6 A 1.4 1.4 0 1 0 358.1 592.6" data-draw="" pathLength="1"/><path d="M 341.0 468.0 A 3.4 3.4 0 1 0 347.8 468.0 A 3.4 3.4 0 1 0 341.0 468.0" data-draw="" pathLength="1"/><path d="M 343.0 468.0 A 1.4 1.4 0 1 0 345.8 468.0 A 1.4 1.4 0 1 0 343.0 468.0" data-draw="" pathLength="1"/><path d="M 401.2 385.4 A 3.4 3.4 0 1 0 408.0 385.4 A 3.4 3.4 0 1 0 401.2 385.4" data-draw="" pathLength="1"/><path d="M 403.2 385.4 A 1.4 1.4 0 1 0 406.0 385.4 A 1.4 1.4 0 1 0 403.2 385.4" data-draw="" pathLength="1"/><path d="M 520.8 186.5 A 3.4 3.4 0 1 0 527.6 186.5 A 3.4 3.4 0 1 0 520.8 186.5" data-draw="" pathLength="1"/><path d="M 522.8 186.5 A 1.4 1.4 0 1 0 525.6 186.5 A 1.4 1.4 0 1 0 522.8 186.5" data-draw="" pathLength="1"/><path d="M 740.1 311.5 A 3.4 3.4 0 1 0 746.9 311.5 A 3.4 3.4 0 1 0 740.1 311.5" data-draw="" pathLength="1"/><path d="M 742.1 311.5 A 1.4 1.4 0 1 0 744.9 311.5 A 1.4 1.4 0 1 0 742.1 311.5" data-draw="" pathLength="1"/><path d="M 720.3 612.9 A 3.4 3.4 0 1 0 727.1 612.9 A 3.4 3.4 0 1 0 720.3 612.9" data-draw="" pathLength="1"/><path d="M 722.3 612.9 A 1.4 1.4 0 1 0 725.1 612.9 A 1.4 1.4 0 1 0 722.3 612.9" data-draw="" pathLength="1"/><path d="M 555.2 812.2 A 3.4 3.4 0 1 0 562.0 812.2 A 3.4 3.4 0 1 0 555.2 812.2" data-draw="" pathLength="1"/><path d="M 557.2 812.2 A 1.4 1.4 0 1 0 560.0 812.2 A 1.4 1.4 0 1 0 557.2 812.2" data-draw="" pathLength="1"/><path d="M 317.7 684.7 A 3.4 3.4 0 1 0 324.5 684.7 A 3.4 3.4 0 1 0 317.7 684.7" data-draw="" pathLength="1"/><path d="M 319.7 684.7 A 1.4 1.4 0 1 0 322.5 684.7 A 1.4 1.4 0 1 0 319.7 684.7" data-draw="" pathLength="1"/><path d="M 193.6 504.7 A 3.4 3.4 0 1 0 200.4 504.7 A 3.4 3.4 0 1 0 193.6 504.7" data-draw="" pathLength="1"/><path d="M 195.6 504.7 A 1.4 1.4 0 1 0 198.4 504.7 A 1.4 1.4 0 1 0 195.6 504.7" data-draw="" pathLength="1"/><path d="M 293.4 256.1 A 3.4 3.4 0 1 0 300.2 256.1 A 3.4 3.4 0 1 0 293.4 256.1" data-draw="" pathLength="1"/><path d="M 295.4 256.1 A 1.4 1.4 0 1 0 298.2 256.1 A 1.4 1.4 0 1 0 295.4 256.1" data-draw="" pathLength="1"/></g></g>
+<g id="mb-ks-heart" class="mb-layer" data-layer-id="ks-heart" opacity="1" style="--draw-delay:1080ms"><g id="mb-ks-heart.merge" class="mb-layer" data-layer-id="ks-heart.merge" opacity="1"><g filter="url(#mb-glow-ks-heart.merge)" data-glow-source=""><g id="mb-ks-heart-outer" class="mb-layer" data-layer-id="ks-heart-outer" opacity="1"><path d="M 477.5 494.5 A 18 18 0 1 0 513.5 494.5 A 18 18 0 1 0 477.5 494.5" fill="none" stroke="#ff6b3d" stroke-width="1.755" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-heart-inner" class="mb-layer" data-layer-id="ks-heart-inner" opacity="1"><path d="M 487.5 494.5 A 8 8 0 1 0 503.5 494.5 A 8 8 0 1 0 487.5 494.5" fill="none" stroke="#ff6b3d" stroke-width="1.755" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g><g id="mb-ks-heart-bead" class="mb-layer" data-layer-id="ks-heart-bead" opacity="1"><path d="M 497.1 491.5 A 2.4 2.4 0 1 0 501.9 491.5 A 2.4 2.4 0 1 0 497.1 491.5" fill="none" stroke="#ff6b3d" stroke-width="1.755" stroke-linecap="round" stroke-linejoin="round" data-draw="" pathLength="1"/></g></g></g></g>
+<g id="mb-ks-pollen" class="mb-layer" data-layer-id="ks-pollen" opacity="1" style="--draw-delay:1260ms"><path d="M 825.3 500 A 1.7 1.7 0 1 0 828.7 500 A 1.7 1.7 0 1 0 825.3 500 M 803.1 626.2 A 1.7 1.7 0 1 0 806.5 626.2 A 1.7 1.7 0 1 0 803.1 626.2 M 733.7 735.4 A 1.7 1.7 0 1 0 737.1 735.4 A 1.7 1.7 0 1 0 733.7 735.4 M 624.2 803.9 A 1.7 1.7 0 1 0 627.6 803.9 A 1.7 1.7 0 1 0 624.2 803.9 M 498.3 832 A 1.7 1.7 0 1 0 501.7 832 A 1.7 1.7 0 1 0 498.3 832 M 372.7 803.0 A 1.7 1.7 0 1 0 376.1 803.0 A 1.7 1.7 0 1 0 372.7 803.0 M 264.2 734.0 A 1.7 1.7 0 1 0 267.6 734.0 A 1.7 1.7 0 1 0 264.2 734.0 M 196.1 625.1 A 1.7 1.7 0 1 0 199.5 625.1 A 1.7 1.7 0 1 0 196.1 625.1 M 168.3 500 A 1.7 1.7 0 1 0 171.7 500 A 1.7 1.7 0 1 0 168.3 500 M 190.6 372.5 A 1.7 1.7 0 1 0 194.0 372.5 A 1.7 1.7 0 1 0 190.6 372.5 M 265.6 267.3 A 1.7 1.7 0 1 0 269.0 267.3 A 1.7 1.7 0 1 0 265.6 267.3 M 371.2 193.2 A 1.7 1.7 0 1 0 374.6 193.2 A 1.7 1.7 0 1 0 371.2 193.2 M 498.3 172 A 1.7 1.7 0 1 0 501.7 172 A 1.7 1.7 0 1 0 498.3 172 M 624.9 194.1 A 1.7 1.7 0 1 0 628.3 194.1 A 1.7 1.7 0 1 0 624.9 194.1 M 729.5 268.7 A 1.7 1.7 0 1 0 732.9 268.7 A 1.7 1.7 0 1 0 729.5 268.7 M 803.1 373.7 A 1.7 1.7 0 1 0 806.5 373.7 A 1.7 1.7 0 1 0 803.1 373.7" fill="#e8c547" fill-opacity="0.85" stroke="none" filter="url(#mb-stroke-glow-ks-pollen.content)" data-reveal="" data-fill-reveal="" data-glow-source=""/></g>
+</svg>
